@@ -5,7 +5,6 @@ const CssMinimizerWebpackPlugin = require("css-minimizer-webpack-plugin")
 const TerserWebpackPlugin = require("terser-webpack-plugin")
 const { CleanWebpackPlugin } = require("clean-webpack-plugin")
 const CopyPlugin = require("copy-webpack-plugin")
-const webpack = require('webpack');
 dotenv = require("dotenv").config()
 
 module.exports = {
@@ -74,16 +73,13 @@ module.exports = {
       patterns: [
         { from: path.resolve(__dirname, "public", "robots.txt"), to: "robots.txt" },
         { from: path.resolve(__dirname, "public", "_redirects"), to: "_redirects", toType: "file" },
+        { from: path.resolve(__dirname, "public", "_headers"), to: "_headers", toType: "file" },
         { from: path.resolve(__dirname, "sitemap.xml"), to: "sitemap.xml" },
         {
           from: path.resolve(__dirname, "src", "assets"),
           to: "assets",
         },
       ],
-    }),
-    new webpack.DefinePlugin({
-      "process.env.Email_key": JSON.stringify(process.env.Email_key),
-      "process.env.public_key": JSON.stringify(process.env.public_key),
     }),
   ],
   optimization: {

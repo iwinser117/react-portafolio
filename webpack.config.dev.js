@@ -2,7 +2,6 @@ const path = require("path");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 const CopyPlugin = require("copy-webpack-plugin");
-const webpack = require('webpack');
 dotenv = require("dotenv").config();
 module.exports = {
   entry: "./src/index.js",
@@ -63,10 +62,6 @@ module.exports = {
         },
       ],
     }),
-    new webpack.DefinePlugin({
-      "process.env.Email_key": JSON.stringify(process.env.Email_key), 
-      "process.env.public_key": JSON.stringify(process.env.public_key),
-      })
   ],
   devServer: {
     static: {

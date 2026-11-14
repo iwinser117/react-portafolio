@@ -1,19 +1,20 @@
 // src/components/Formulario.jsx - VERSIÓN SIMPLIFICADA ESTILO SAP
 import React, { useState, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import emailjs from "@emailjs/browser";
 import { 
   Mail, 
   Send, 
   User, 
   MessageSquare, 
-  X, 
   CheckCircle, 
   Loader2, 
   AlertCircle,
   ChevronRight
 } from "lucide-react";
 import { exito, noEnviado } from "../utils/sendForm";
+
+const SUBMISSION_COOLDOWN_MS = 60 * 1000;
+const LAST_SUBMISSION_KEY = "contact-form-last-submission";
 
 const Formulario = () => {
   const { t } = useTranslation();
@@ -23,16 +24,32 @@ const Formulario = () => {
   const [focusedField, setFocusedField] = useState(null);
   const form = useRef();
 
-  const key = process.env.Email_key;
-  const publicKey = process.env.public_key;
-
   const sendEmail = async (e) => {
     e.preventDefault();
+    const formData = new FormData(form.current);
+    const lastSubmission = Number(sessionStorage.getItem(LAST_SUBMISSION_KEY) || 0);
+
+    if (formData.get("website") || Date.now() - lastSubmission < SUBMISSION_COOLDOWN_MS) {
+      return;
+    }
+
     setIsSubmitting(true);
     setStatus(null);
 
     try {
-      await emailjs.sendForm(key, "template_40uel95", form.current, publicKey);
+      const response = await fetch("/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: new URLSearchParams(formData).toString(),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Netlify Forms submission failed: ${response.status}`);
+      }
+
+      sessionStorage.setItem(LAST_SUBMISSION_KEY, String(Date.now()));
       form.current.reset();
       setStatus("success");
       exito();
@@ -101,8 +118,24 @@ const Formulario = () => {
       >
         <div className="bg-white dark:bg-[#1D232A] rounded-lg border border-[#004085]/10 dark:border-[#004085]/20 shadow-sm p-5 sm:p-6">
           
-          <form ref={form} onSubmit={sendEmail} className="space-y-4">
+          <form
+            ref={form}
+            name="contact"
+            method="POST"
+            data-netlify="true"
+            data-netlify-honeypot="website"
+            onSubmit={sendEmail}
+            className="space-y-4"
+          >
             <input type="hidden" name="form-name" value="contact" />
+            <input
+              type="text"
+              name="website"
+              tabIndex="-1"
+              autoComplete="off"
+              aria-hidden="true"
+              className="absolute -left-[9999px] h-px w-px overflow-hidden"
+            />
 
             {/* Campo Nombre */}
             <div>
@@ -123,6 +156,7 @@ const Formulario = () => {
                   name="user_name"
                   placeholder={t("contact.namePlaceholder")}
                   required
+                  maxLength={100}
                   disabled={isSubmitting}
                   onFocus={() => setFocusedField('name')}
                   onBlur={() => setFocusedField(null)}
@@ -163,6 +197,7 @@ const Formulario = () => {
                   name="user_email"
                   placeholder={t("contact.emailPlaceholder")}
                   required
+                  maxLength={254}
                   disabled={isSubmitting}
                   onFocus={() => setFocusedField('email')}
                   onBlur={() => setFocusedField(null)}
@@ -203,6 +238,7 @@ const Formulario = () => {
                   name="asunto"
                   placeholder={t("contact.subjectPlaceholder")}
                   required
+                  maxLength={150}
                   disabled={isSubmitting}
                   onFocus={() => setFocusedField('subject')}
                   onBlur={() => setFocusedField(null)}
@@ -243,6 +279,7 @@ const Formulario = () => {
                   placeholder={t("contact.messagePlaceholder")}
                   rows="4"
                   required
+                  maxLength={3000}
                   disabled={isSubmitting}
                   onFocus={() => setFocusedField('message')}
                   onBlur={() => setFocusedField(null)}
