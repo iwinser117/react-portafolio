@@ -1,5 +1,8 @@
 {
     "cSpell.words": [
         "Desarrollador"
-    ]
+    ],
+    "[javascript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    }
 }
