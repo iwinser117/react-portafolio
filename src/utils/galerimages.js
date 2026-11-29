@@ -222,7 +222,8 @@ const secondImages = [
     subtitle: 'Node.js - React - Express - XLSX',
     description:
       'Genera y visualiza archivos PDF a partir de fuentes de datos externas o internas, incluyendo archivos Excel. Desarrollada con Node.js, React y Express, utilizando XLSX para procesar hojas de cálculo.',
-    repo: 'https://github.com/iwinser117/pdf_reader/'
+    repo: 'https://github.com/iwinser117/pdf_reader/',
+    demo: 'https://pdf-reader-ashen.vercel.app/'
   }
 ];
 
