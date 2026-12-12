@@ -70,10 +70,10 @@ const Proyectos = () => {
     <div className="min-h-screen w-full max-w-7xl mx-auto px-4 sm:px-6">
       {/* Header Section */}
       <div className="text-center py-12 md:py-16">
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-light text-[#232946] dark:text-[#F5F6F7] mb-4 tracking-tight">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#354A5F] dark:text-[#F5F6F7] mb-4 tracking-tight">
           {t("projects.pageTitle")}
         </h1>
-        <p className="text-base sm:text-lg text-gray-600 dark:text-gray-300 font-light max-w-2xl mx-auto leading-relaxed">
+        <p className="text-base sm:text-lg text-[#6a6d70] dark:text-[#b9c5d1] max-w-3xl mx-auto leading-7">
           {t("projects.pageDescription")}
         </p>
       </div>

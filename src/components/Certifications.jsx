@@ -11,9 +11,15 @@ import {
 
 const certificados = [
   {
+    id: "unad",
+    title: "Ingeniería de Sistemas",
+    institucion: "UNAD",
+    fecha: "En curso",
+  },
+  {
     id: 0,
     title: "Diplomado en Desarrollo de Software",
-    institucion: "MisionTic2022",
+    institucion: "Misión TIC 2022",
     fecha: "2022-01",
   },
   {
@@ -98,9 +104,9 @@ const Certifications = () => {
                     shadow-sm hover:shadow-md transition-shadow duration-200
                   "
                   >
-                    <h5 className="text-sm font-semibold text-[#354A5F] dark:text-[#F5F6F7] mb-1">
+                    <h3 className="text-base font-semibold leading-snug text-[#354A5F] dark:text-[#F5F6F7] mb-1">
                       {cert.title}
-                    </h5>
+                    </h3>
 
                     <div
                       className={`flex items-center gap-1 text-xs text-[#6a6d70] dark:text-[#b9c5d1] mb-2.5 ${index % 2 === 0 ? "md:justify-end" : "md:justify-start"}`}
@@ -112,6 +118,7 @@ const Certifications = () => {
                       <span>{cert.institucion}</span>
                     </div>
 
+                    {cert.id !== "unad" && (
                     <button
                       onClick={() => mostrarDiploma(cert.id)}
                       className="
@@ -127,6 +134,7 @@ const Certifications = () => {
                       <ExternalLink size={12} />
                       Ver Certificado
                     </button>
+                    )}
                   </div>
                 </div>
               </div>
@@ -150,9 +158,9 @@ const Certifications = () => {
               "
             >
               <div>
-                <h5 className="text-sm font-semibold text-[#354A5F] dark:text-[#F5F6F7] mb-1">
+                <h3 className="text-base font-semibold leading-snug text-[#354A5F] dark:text-[#F5F6F7] mb-1">
                   {cert.title}
-                </h5>
+                </h3>
 
                 <p className="text-xs text-[#6a6d70] dark:text-[#b9c5d1] mb-1 flex items-center gap-1">
                   <Building2 size={12} className="text-[#0070d2] shrink-0" />
@@ -166,6 +174,7 @@ const Certifications = () => {
               </div>
 
               <div>
+                {cert.id !== "unad" ? (
                 <button
                   onClick={() => mostrarDiploma(cert.id)}
                   className="
@@ -181,6 +190,11 @@ const Certifications = () => {
                   <ExternalLink size={12} />
                   Ver Certificado
                 </button>
+                ) : (
+                  <span className="inline-flex px-2.5 py-1 rounded text-xs font-medium bg-[#edf7ee] text-[#256b32] dark:bg-[rgba(78,180,98,0.12)] dark:text-[#72d184]">
+                    Formación en curso
+                  </span>
+                )}
               </div>
             </div>
           ))}

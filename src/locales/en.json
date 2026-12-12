@@ -8,19 +8,19 @@
     "blog": "Blog"
   },
   "banner": {
-    "title": "FullStack Developer - SAP Business Technology Platform",
-    "description": "I develop, automate and integrate systems, platforms and applications through code, interfaces, bots and APIs. Experience in JavaScript and front-end and back-end web development.",
+    "title": "SAP BTP Consultant | JavaScript Developer",
+    "description": "I am a software developer and SAP BTP consultant focused on system integration, process automation, and enterprise solution development.",
     "github": "GitHub",
     "linkedin": "LinkedIn",
     "curriculum": "Curriculum"
   },
   "about": {
     "greeting": "Hello, I am ",
-    "name": "Iwinser Sanchez",
-    "description": "I build comprehensive software solutions for organizations, ranging from SAP BTP environmentsleveraging SAP Build for automation and SAP CPI for seamless integrationto bespoke cloud applications. My primary technical stack includes Node.js, React, MongoDB, and SQL. I specialize in building robust integrations with third-party platforms, streamlining complex business logic, and delivering scalable solutions tailored to my clients' unique business needs.",
+    "name": "Iwinser Sánchez",
+    "description": "I am a software developer and SAP BTP consultant focused on system integration, process automation, and enterprise solution development. I have worked with SAP technologies, developing and maintaining solutions on SAP BTP, SAP UI5, SAP Integration Suite, and SAP Build. I also have backend and frontend experience with JavaScript, Node.js, React, and SQL and NoSQL databases. My focus is to connect systems, optimize processes, and build solutions that address real business needs.",
     "personalProjects": "Personal Projects",
-    "certifications": "Certifications",
-    "certificationsDescription": "I am currently pursuing a Systems Engineering degree at UNAD, which I combine with a solid technical foundation obtained at the Faculty of Engineering of the University of Antioquia (<i>Misión TIC 2022</i>). My professional approach is based on continuous learning, constantly specializing in modern architectures and high-impact technologies through leading platforms and cutting-edge technical resources."
+    "certifications": "Education and certifications",
+    "certificationsDescription": "My education combines Systems Engineering studies at UNAD with software development knowledge gained during Misión TIC 2022, complemented by technical training in JavaScript, React, and web development."
   },
   "skills": {
     "title": "Skills",
@@ -28,6 +28,10 @@
     "frontendDescription": "Frontend development is about more than visual design. My focus is on building intuitive, responsive, and adaptable applications that improve users' daily workflows. In enterprise environments, the internal user experience is especially important because employees interact with the software for most of their workday. For this reason, I prioritize usability, efficiency, and streamlined workflows to make every process faster, simpler, and more productive.",
     "backend": "Back-end",
     "backendDescription": "A robust backend is more than an API that meets functional requirements. My approach is to build secure, scalable, and maintainable services that evolve alongside business needs. I implement authentication and authorization mechanisms, along with traceability, structured logging, and error-handling strategies that simplify monitoring and enable rapid root cause analysis. This results in reliable systems that are easier to maintain and ready to support future business requirements without compromising stability.",
+    "integration": "Enterprise integration",
+    "integrationDescription": "Consumption and exposure of services, communication between systems, data transformation, and incident resolution for enterprise integrations.",
+    "automation": "Automation",
+    "automationDescription": "Task automation, business process management, information processing, and operational optimization.",
     "sap": "SAP"
   },
   "projects": {
@@ -62,7 +66,7 @@
   "services": {
     "hero": {
       "title": "Tailored solutions",
-      "description": "I develop comprehensive software solutions for businesses and organizations, from SAP BTP environmentsincluding SAP Build automations and SAP CPI integrationsto custom web applications."
+      "description": "I develop enterprise solutions on SAP BTP, including SAP Build automation, SAP Integration Suite integrations, and custom web applications."
     },
     "imagePlaceholder": "Service image",
     "demos": {
@@ -126,10 +130,10 @@
       "title": "Technologies",
       "description": "Technology stack used to develop applications, integrations, and business solutions.",
       "categories": [
-        {"title": "Frontend", "techs": ["React", "JavaScript", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap"]},
-        {"title": "Backend & databases", "techs": ["Node.js", "Express", "MongoDB", "SQL", "Python", "SAP CAP"]},
-        {"title": "SAP ecosystem", "techs": ["SAP BTP", "SAP UI5", "SAP CPI", "SAP Build Process Automation", "Cloud Foundry", "XSJS", "CDS"]},
-        {"title": "Integration", "techs": ["REST", "SOAP", "OData", "XML", "JSON", "Cloud Integration Platform"]}
+        {"title": "Frontend", "techs": ["JavaScript", "React", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap", "SAP UI5"]},
+        {"title": "Backend & databases", "techs": ["Node.js", "Express.js", "Python", "MongoDB", "MySQL", "PostgreSQL", "SAP HANA"]},
+        {"title": "SAP ecosystem", "techs": ["SAP BTP", "SAP Integration Suite", "SAP Build Process Automation", "SAP CAP", "SAP UI5", "Cloud Foundry", "CDS", "XSJS"]},
+        {"title": "Integration & services", "techs": ["REST APIs", "SOAP", "OData", "JSON", "XML", "OAuth 2.0", "JWT"]}
       ]
     },
     "cta": {

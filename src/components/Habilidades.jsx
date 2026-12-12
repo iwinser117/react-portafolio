@@ -1,6 +1,6 @@
 // src/components/Habilidades.jsx
 import React from "react";
-import { Monitor, Server } from "lucide-react";
+import { Monitor, Server, Network, Workflow } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import "@styles/habilidades.css";
 
@@ -47,18 +47,18 @@ const Habilidades = () => {
       id="habilidades"
       className="w-full max-w-5xl mx-auto px-4 sm:px-6 py-6"
     >
-      <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold mb-8 text-[#354A5F] dark:text-[#F5F6F7]">
+      <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-8 text-[#354A5F] dark:text-[#F5F6F7]">
         {t("skills.title")}
-      </h3>
+      </h2>
 
       {/* SECCIÓN FRONTEND */}
       <article className="mb-12">
-        <h4 className="text-lg font-semibold text-[#0070d2] dark:text-[#4DB1FF] mb-2 flex items-center gap-2">
+        <h3 className="text-lg sm:text-xl font-semibold text-[#0070d2] dark:text-[#4DB1FF] mb-2 flex items-center gap-2">
           <Monitor size={20} />
           <span>{t("skills.frontend")}</span>
-        </h4>
+        </h3>
         <p
-          className="w-full text-sm sm:text-base text-[#6a6d70] dark:text-[#b9c5d1] leading-relaxed mb-6"
+          className="w-full text-base leading-7 text-[#6a6d70] dark:text-[#b9c5d1] mb-6"
           dangerouslySetInnerHTML={{ __html: t("skills.frontendDescription") }}
         />
 
@@ -87,13 +87,13 @@ const Habilidades = () => {
 
       {/* SECCIÓN BACKEND */}
       <article className="mb-6">
-        <h4 className="text-lg font-semibold text-[#0070d2] dark:text-[#4DB1FF] mb-2 flex items-center gap-2">
+        <h3 className="text-lg sm:text-xl font-semibold text-[#0070d2] dark:text-[#4DB1FF] mb-2 flex items-center gap-2">
           <Server size={20} />
           <span>{t("skills.backend")}</span>
-        </h4>
+        </h3>
         <p
-          className="w-full text-sm sm:text-base text-[#6a6d70] dark:text-[#b9c5d1] leading-relaxed mb-6"
-          dangerouslySetInnerHTML={{ __html: t("skills.frontendDescription") }}
+          className="w-full text-base leading-7 text-[#6a6d70] dark:text-[#b9c5d1] mb-6"
+          dangerouslySetInnerHTML={{ __html: t("skills.backendDescription") }}
         />
 
         {/* Infinite Slider Wrapper */}
@@ -117,6 +117,27 @@ const Habilidades = () => {
           </div>
         </div>
       </article>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <article className="rounded-xl border border-[#d9d9d9] p-5 dark:border-[#3c4854]">
+          <h3 className="flex items-center gap-2 text-lg sm:text-xl font-semibold text-[#0070d2] dark:text-[#4DB1FF]">
+            <Network size={20} />
+            {t("skills.integration")}
+          </h3>
+          <p className="mt-2 text-base leading-7 text-[#6a6d70] dark:text-[#b9c5d1]">
+            {t("skills.integrationDescription")}
+          </p>
+        </article>
+        <article className="rounded-xl border border-[#d9d9d9] p-5 dark:border-[#3c4854]">
+          <h3 className="flex items-center gap-2 text-lg sm:text-xl font-semibold text-[#0070d2] dark:text-[#4DB1FF]">
+            <Workflow size={20} />
+            {t("skills.automation")}
+          </h3>
+          <p className="mt-2 text-base leading-7 text-[#6a6d70] dark:text-[#b9c5d1]">
+            {t("skills.automationDescription")}
+          </p>
+        </article>
+      </div>
     </section>
   );
 };

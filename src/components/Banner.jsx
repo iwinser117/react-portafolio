@@ -36,19 +36,19 @@ const Banner = () => {
         {/* Encabezado */}
         <div className="text-center max-w-3xl mx-auto">
           {/* Título principal */}
-          <h1 className="font-mono font-bold text-4xl sm:text-5xl lg:text-6xl text-[#354A5F] dark:text-[#F5F6F7] mb-2">
-            Iwinser Sanchez
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#354A5F] dark:text-[#F5F6F7] mb-2">
+            Iwinser Sánchez
           </h1>
 
           {/* Subtítulo */}
           <div className="flex items-center justify-center gap-3 mb-4">
-            <h2 className="text-xl sm:text-2xl lg:text-3xl font-semibold text-[#0070d2] dark:text-[#4DB1FF]">
-              {t("banner.title") || "Desarrollador FullStack · SAP BTP"}
+            <h2 className="text-lg sm:text-xl lg:text-2xl font-semibold text-[#0070d2] dark:text-[#4DB1FF]">
+              {t("banner.title") || "Consultor SAP BTP | JavaScript Developer"}
             </h2>
           </div>
 
           {/* Descripción */}
-          <p className="text-sm sm:text-base text-[#6a6d70] dark:text-[#b9c5d1] leading-relaxed max-w-2xl mx-auto">
+          <p className="text-base leading-7 text-[#6a6d70] dark:text-[#b9c5d1] max-w-3xl mx-auto">
             {t("banner.description") || 
               "Desarrollo, automatizo e integro sistemas mediante código, APIs y bots. Especializado en SAP BTP, aplicaciones web y soluciones empresariales escalables."}
           </p>

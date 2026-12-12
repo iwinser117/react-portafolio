@@ -1,14 +1,13 @@
 // src/components/AcercaExperiencias.jsx
 import React, { useState, useEffect } from "react";
 import { secondImages } from "../utils/galerimages.js";
-import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 function TitlebarImageList() {
   const [width, setWidth] = useState(window.innerWidth);
   const isMobile = width <= 600;
-  const { t, i18n } = useTranslation();
+  const { i18n } = useTranslation();
   const currentLanguage = i18n.language?.startsWith("en") ? "en" : "es";
 
 
@@ -45,8 +44,10 @@ function TitlebarImageList() {
             />
 
             {/* Overlay */}
-            <Link
-              to={`/${currentLanguage}/portafolio`}
+            <a
+              href={item.demo || `/${currentLanguage}/portafolio`}
+              target={item.demo ? "_blank" : undefined}
+              rel={item.demo ? "noopener noreferrer" : undefined}
               className={`
                 absolute inset-0 flex flex-col items-center justify-center
                 text-white text-center p-3 z-[2] cursor-pointer
@@ -58,16 +59,15 @@ function TitlebarImageList() {
               `}
             >
               <div className="flex flex-col items-center gap-1">
-                <span className="text-lg sm:text-2xl">🚀</span>
                 <span className={`font-bold tracking-wide ${isMobile ? "text-xs" : "text-sm"}`}>
-                  {isMobile ? item.alt : "Ver proyectos"}
+                  {isMobile ? item.alt : item.alt}
                 </span>
-                <ArrowRight 
+                <ArrowUpRight 
                   size={isMobile ? 16 : 20} 
                   className="transition-transform duration-300 group-hover:translate-x-1"
                 />
               </div>
-            </Link>
+            </a>
 
             {/* Title bar (desktop) */}
             {!isMobile && (
@@ -77,10 +77,10 @@ function TitlebarImageList() {
                 rounded-b-xl px-3 py-2
                 transition-opacity duration-300 group-hover:opacity-0
               ">
-                <p className="text-white text-xs sm:text-sm font-semibold truncate">
+                <p className="text-white text-sm font-semibold truncate">
                   {item.alt}
                 </p>
-                <p className="text-white/80 text-[11px] truncate">
+                <p className="text-white/80 text-xs truncate">
                   {item.subtitle}
                 </p>
               </div>

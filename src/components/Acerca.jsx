@@ -53,12 +53,12 @@ const Acerca = () => {
       
       {/* ACERCA DE MI */}
       <article id="acercademi" className="w-full mb-10">
-        <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold mb-3">
-          <span className="font-mono text-[#354A5F] dark:text-[#F5F6F7]">{text}</span>
-          <span className="text-[#0070d2] dark:text-[#4DB1FF]">Iwinser Sanchez</span>
-        </h3>
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-3 text-[#354A5F] dark:text-[#F5F6F7]">
+          <span>{text}</span>
+          <span className="text-[#0070d2] dark:text-[#4DB1FF]">Iwinser Sánchez</span>
+        </h2>
         <p 
-          className="text-pretty text-sm sm:text-base leading-relaxed text-[#354A5F] dark:text-[#e0e0e0]"
+          className="text-pretty text-base leading-7 text-[#6a6d70] dark:text-[#b9c5d1]"
           dangerouslySetInnerHTML={{ __html: t('about.description') }} 
         />
       </article>
@@ -76,19 +76,19 @@ const Acerca = () => {
 
       {/* PROYECTOS PERSONALES */}
       <div className="w-full mb-10">
-        <h4 className="text-xl sm:text-2xl font-bold mb-4 text-[#354A5F] dark:text-[#F5F6F7]">
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-4 text-[#354A5F] dark:text-[#F5F6F7]">
           {t('about.personalProjects')}
-        </h4>
+        </h2>
         <GridExperiencia />
       </div>
 
       {/* CERTIFICACIONES */}
       <article className="w-full mb-4">
-        <h4 className="text-xl sm:text-2xl font-bold mb-2 text-[#354A5F] dark:text-[#F5F6F7]">
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-3 text-[#354A5F] dark:text-[#F5F6F7]">
           {t('about.certifications')}
-        </h4>
+        </h2>
         <p 
-          className="text-pretty text-sm sm:text-base leading-relaxed text-[#354A5F] dark:text-[#e0e0e0]"
+          className="text-pretty text-base leading-7 text-[#6a6d70] dark:text-[#b9c5d1]"
           dangerouslySetInnerHTML={{ __html: t('about.certificationsDescription') }} 
         />
       </article>

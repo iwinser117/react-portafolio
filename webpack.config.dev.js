@@ -70,9 +70,23 @@ module.exports = {
     },
     watchFiles: path.join(__dirname, "dist"), //observa los cambios en todos nuestros archivos y actualiza el navegador
     compress: true,
-    historyApiFallback: {
-      index: "/index.html",
-      disableDotRule: false,
+    historyApiFallback: false,
+    setupMiddlewares: (middlewares, devServer) => {
+      devServer.app.use((request, response, next) => {
+        if (
+          request.method === "GET"
+          && request.accepts("html")
+          && !request.path.startsWith("/assets/")
+          && !request.path.match(/\.(png|jpe?g|gif|svg|webp|ico)$/i)
+          && request.path !== "/main.js"
+          && request.path !== "/main.css"
+        ) {
+          response.sendFile(path.resolve(__dirname, "dist", "index.html"));
+          return;
+        }
+        next();
+      });
+      return middlewares;
     },
     port: 3007,
     open: true, //Hace que se abra en el navegador

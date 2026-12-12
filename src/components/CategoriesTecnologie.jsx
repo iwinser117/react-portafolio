@@ -6,22 +6,22 @@ const technologies = [
   {
     title: "Frontend",
     description: "Desarrollo de interfaces web modernas y responsivas.",
-    items: ["React", "JavaScript", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap"],
+    items: ["JavaScript", "React", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap", "SAP UI5"],
   },
   {
-    title: "Backend & DB",
+    title: "Backend y bases de datos",
     description: "Desarrollo de APIs, lógica de negocio y bases de datos.",
-    items: ["Node.js", "Express", "MongoDB", "SQL", "Python", "SAP CAP", "SAP HANA"],
+    items: ["Node.js", "Express.js", "Python", "MongoDB", "MySQL", "PostgreSQL", "SAP HANA"],
   },
   {
-    title: "SAP Ecosystem",
+    title: "Ecosistema SAP",
     description: "Desarrollo e integración de soluciones empresariales sobre SAP.",
-    items: ["SAP BTP", "SAP UI5", "SAP CPI", "SAP Build Process Automation", "Cloud Foundry", "XSJS", "CDS"],
+    items: ["SAP BTP", "SAP Integration Suite", "SAP Build Process Automation", "SAP CAP", "SAP UI5", "Cloud Foundry", "CDS", "XSJS"],
   },
   {
     title: "Integración",
     description: "Comunicación entre sistemas y servicios empresariales.",
-    items: ["REST", "SOAP", "OData", "XML", "JSON", "Cloud Integration Platform"],
+    items: ["REST APIs", "SOAP", "OData", "JSON", "XML", "OAuth 2.0", "JWT"],
   },
 ];
 
@@ -33,10 +33,10 @@ const TechnologiesSection = () => {
     <section className="w-full">
       {/* Header */}
       <div className="mb-6">
-        <h2 className="text-xl sm:text-2xl font-bold text-[#354A5F] dark:text-[#F5F6F7] mb-1">
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#354A5F] dark:text-[#F5F6F7] mb-2">
           {t("technologies.title", "Tecnologías")}
         </h2>
-        <p className="text-sm sm:text-base text-[#6a6d70] dark:text-[#b9c5d1]">
+        <p className="text-base leading-7 text-[#6a6d70] dark:text-[#b9c5d1]">
           {t("technologies.description", "Conjunto de tecnologías utilizadas en el desarrollo de aplicaciones, integraciones y soluciones empresariales.")}
         </p>
       </div>
@@ -48,11 +48,11 @@ const TechnologiesSection = () => {
             key={category.title}
             className="py-3 border-b border-[#e8eaed] dark:border-[#2a333d]"
           >
-            <h3 className="text-base sm:text-lg font-semibold text-[#354A5F] dark:text-[#F5F6F7] mb-1">
+            <h3 className="text-lg sm:text-xl font-semibold text-[#354A5F] dark:text-[#F5F6F7] mb-1">
               {category.title}
             </h3>
             
-            <p className={`text-xs sm:text-sm mb-3 ${isDarkMode ? "text-[#b9c5d1]" : "text-[#6a6d70]"}`}>
+            <p className={`text-sm leading-6 mb-3 ${isDarkMode ? "text-[#b9c5d1]" : "text-[#6a6d70]"}`}>
               {category.description}
             </p>
 

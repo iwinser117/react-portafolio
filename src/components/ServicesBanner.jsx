@@ -48,7 +48,7 @@ const ServicesBanner = () => {
     <section className="w-full" aria-labelledby="services-preview-title">
       <div className="flex flex-col gap-3 border-b border-[#d9d9d9] pb-5 dark:border-[#3c4854] sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-2xl">
-          <h2 id="services-preview-title" className="text-xl font-semibold tracking-tight text-[#354A5F] dark:text-[#F5F6F7] sm:text-2xl">
+          <h2 id="services-preview-title" className="text-2xl sm:text-3xl font-bold tracking-tight text-[#354A5F] dark:text-[#F5F6F7]">
             {t("services.hero.title")}
           </h2>
         </div>
@@ -58,7 +58,7 @@ const ServicesBanner = () => {
         </Link>
       </div>
 
-      <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[#6a6d70] dark:text-[#b9c5d1]">
+      <p className="mt-4 max-w-3xl text-base leading-7 text-[#6a6d70] dark:text-[#b9c5d1]">
         {t("services.hero.description")}
       </p>
 
@@ -72,13 +72,13 @@ const ServicesBanner = () => {
                 <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
               </span>
               <span className="min-w-0 pr-5">
-                <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0070d2] dark:text-[#4DB1FF]">
+                <span className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#0070d2] dark:text-[#4DB1FF]">
                   {service.subtitle}
                 </span>
-                <span className="mt-1 block text-sm font-semibold leading-snug text-[#354A5F] dark:text-[#F5F6F7]">
+                <span className="mt-1 block text-base font-semibold leading-snug text-[#354A5F] dark:text-[#F5F6F7]">
                   {service.title}
                 </span>
-                <span className="mt-1.5 block line-clamp-2 text-xs leading-relaxed text-[#6a6d70] dark:text-[#b9c5d1]">
+                <span className="mt-1.5 block line-clamp-2 text-sm leading-6 text-[#6a6d70] dark:text-[#b9c5d1]">
                   {service.description}
                 </span>
               </span>
@@ -90,10 +90,10 @@ const ServicesBanner = () => {
 
       {videoDemos.length > 0 && (
         <div className="mt-6 border-t border-[#d9d9d9] pt-6 dark:border-[#3c4854]">
-          <h3 className="text-base font-semibold text-[#354A5F] dark:text-[#F5F6F7]">
+          <h3 className="text-lg sm:text-xl font-semibold text-[#354A5F] dark:text-[#F5F6F7]">
             {t("services.demos.title")}
           </h3>
-          <p className="mt-1 text-sm text-[#6a6d70] dark:text-[#b9c5d1]">
+          <p className="mt-1 text-base leading-7 text-[#6a6d70] dark:text-[#b9c5d1]">
             {t("services.demos.description")}
           </p>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
@@ -106,10 +106,10 @@ const ServicesBanner = () => {
                     playLabel={t("services.demos.play")}
                   />
                 </div>
-                <h4 className="mt-3 text-sm font-semibold text-[#354A5F] dark:text-[#F5F6F7]">
+                <h4 className="mt-3 text-base font-semibold text-[#354A5F] dark:text-[#F5F6F7]">
                   {t(video.titleKey)}
                 </h4>
-                <p className="mt-1 text-xs leading-relaxed text-[#6a6d70] dark:text-[#b9c5d1]">
+                <p className="mt-1 text-sm leading-6 text-[#6a6d70] dark:text-[#b9c5d1]">
                   {t(video.subtitleKey)}
                 </p>
               </div>

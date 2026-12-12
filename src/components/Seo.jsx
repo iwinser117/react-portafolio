@@ -7,16 +7,16 @@ const DEFAULT_IMAGE = "https://user-images.githubusercontent.com/77251836/209884
 
 const pageContent = {
   es: {
-    home: ["Iwinser Sanchez | Desarrollador Web Full Stack", "Desarrollador web Full Stack especializado en JavaScript, React, HTML, CSS e integraciones SAP. Conoce mis proyectos, servicios y experiencia."],
-    services: ["Servicios de desarrollo web e integraciones SAP | Iwinser Sanchez", "Desarrollo de aplicaciones web, automatización de procesos, integraciones SAP y consultoría tecnológica."],
-    portfolio: ["Portafolio de proyectos web | Iwinser Sanchez", "Explora proyectos de desarrollo web creados con React, Node.js, APIs y tecnologías modernas."],
-    blog: ["Blog de desarrollo web y SAP | Iwinser Sanchez", "Artículos sobre desarrollo web, React, APIs, SAP e integración de sistemas."],
+    home: ["Iwinser Sánchez | Consultor SAP BTP", "Consultor SAP BTP y desarrollador JavaScript especializado en integración de sistemas, automatización y desarrollo de aplicaciones empresariales."],
+    services: ["Servicios de desarrollo web e integraciones SAP | Iwinser Sánchez", "Desarrollo de aplicaciones web, automatización de procesos, integraciones SAP y consultoría tecnológica."],
+    portfolio: ["Portafolio de proyectos web | Iwinser Sánchez", "Explora proyectos de desarrollo web creados con React, Node.js, APIs y tecnologías modernas."],
+    blog: ["Blog de desarrollo web y SAP | Iwinser Sánchez", "Artículos sobre desarrollo web, React, APIs, SAP e integración de sistemas."],
   },
   en: {
-    home: ["Iwinser Sanchez | Full Stack Web Developer", "Full Stack web developer specialized in JavaScript, React, HTML, CSS, and SAP integrations. Explore my projects, services, and experience."],
-    services: ["Web development and SAP integration services | Iwinser Sanchez", "Web application development, process automation, SAP integrations, and technology consulting."],
-    portfolio: ["Web project portfolio | Iwinser Sanchez", "Explore web development projects built with React, Node.js, APIs, and modern technologies."],
-    blog: ["Web development and SAP blog | Iwinser Sanchez", "Articles about web development, React, APIs, SAP, and systems integration."],
+    home: ["Iwinser Sánchez | SAP BTP Consultant", "SAP BTP consultant and JavaScript developer specialized in system integration, automation, and enterprise applications. Explore my projects, services, and experience."],
+    services: ["SAP development and integration services | Iwinser Sánchez", "Web application development, process automation, SAP integrations, and technology consulting."],
+    portfolio: ["Web project portfolio | Iwinser Sánchez", "Explore web development projects built with React, Node.js, APIs, and modern technologies."],
+    blog: ["Web development and SAP blog | Iwinser Sánchez", "Articles about web development, React, APIs, SAP, and systems integration."],
   },
 };
 
@@ -50,7 +50,7 @@ const Seo = () => {
     const section = route[0] || "home";
     const post = section === "blog" && route[1] ? posts.find((item) => item.slug === route[1]) : null;
     const [defaultTitle, defaultDescription] = pageContent[language][section] || pageContent[language].home;
-    const title = post ? `${post.title} | Iwinser Sanchez` : defaultTitle;
+    const title = post ? `${post.title} | Iwinser Sánchez` : defaultTitle;
     const description = post?.excerpt || defaultDescription;
     const path = post ? `/es/blog/${post.slug}` : `/${language}${route.length ? `/${route.join("/")}` : ""}`;
     const image = Array.isArray(post?.image) ? post.image[0] : post?.image || DEFAULT_IMAGE;
@@ -91,15 +91,15 @@ const Seo = () => {
           image,
           datePublished: post.date,
           dateModified: post.date,
-          author: { "@type": "Person", name: post.author || "Iwinser Sanchez" },
+          author:           { "@type": "Person", name: post.author || "Iwinser Sánchez" },
           mainEntityOfPage: canonical,
         }
       : {
           "@context": "https://schema.org",
           "@type": "Person",
-          name: "Iwinser Sanchez",
+          name: "Iwinser Sánchez",
           url: SITE_URL,
-          jobTitle: language === "en" ? "Full Stack Web Developer" : "Desarrollador Web Full Stack",
+          jobTitle: language === "en" ? "SAP BTP Consultant" : "Consultor SAP BTP",
           sameAs: [],
         };
     let jsonLd = document.head.querySelector('script[data-seo="structured-data"]');

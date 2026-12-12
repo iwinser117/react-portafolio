@@ -1,6 +1,6 @@
 const TRACKER_CONFIG = {
     apiUrl: 'https://trakecrsites-production.up.railway.app/api/track',
-    siteName: 'Portafolio Iwinser Sanchez',
+    siteName: 'Portafolio Iwinser Sánchez',
     minIntervalMs: 30000
 };
 

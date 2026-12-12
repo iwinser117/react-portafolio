@@ -73,10 +73,10 @@ const Services = () => {
     <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-16">
       {/* Hero Section - Sin fondo especial */}
       <div className="text-center max-w-4xl mx-auto mb-16 md:mb-20">
-        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-light text-[#232946] dark:text-[#F5F6F7] mb-4 tracking-tight">
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#354A5F] dark:text-[#F5F6F7] mb-4 tracking-tight">
           {t("services.hero.title")}
         </h1>
-        <p className="text-lg text-gray-600 dark:text-gray-300 font-light max-w-2xl mx-auto leading-relaxed">
+        <p className="text-base sm:text-lg text-[#6a6d70] dark:text-[#b9c5d1] max-w-3xl mx-auto leading-7">
           {t("services.hero.description")}
         </p>
       </div>
@@ -112,11 +112,11 @@ const Services = () => {
                   </span>
                 </div>
 
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-light text-[#232946] dark:text-[#F5F6F7] tracking-tight leading-tight">
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#354A5F] dark:text-[#F5F6F7] tracking-tight leading-tight">
                   {service.title}
                 </h2>
 
-                <p className="text-base text-gray-600 dark:text-gray-300 font-light leading-relaxed">
+                <p className="text-base leading-7 text-[#6a6d70] dark:text-[#b9c5d1]">
                   {service.description}
                 </p>
 
@@ -160,30 +160,33 @@ const Services = () => {
       {/* Tecnologías - Sin fondo especial */}
       <div className="mt-20 pt-12 border-t border-gray-200 dark:border-gray-800">
         <div className="text-center mb-12">
-          <h2 className="text-2xl sm:text-3xl font-light text-[#232946] dark:text-[#F5F6F7] mb-3">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#354A5F] dark:text-[#F5F6F7] mb-3">
             {t("services.technologies.title")}
           </h2>
-          <p className="text-gray-600 dark:text-gray-300 font-light max-w-2xl mx-auto">
+          <p className="text-base leading-7 text-[#6a6d70] dark:text-[#b9c5d1] max-w-3xl mx-auto">
             {t("services.technologies.description")}
           </p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {technologyCategories.map((category) => (
-            <div key={category.title} className="space-y-3">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#004085] dark:text-[#4DB1FF]">
+            <div
+              key={category.title}
+              className="rounded-xl border border-[#d9d9d9] bg-white/70 p-5 dark:border-[#3c4854] dark:bg-[#1d232a]"
+            >
+              <h3 className="text-base sm:text-lg font-semibold text-[#354A5F] dark:text-[#F5F6F7]">
                 {category.title}
-              </h4>
-              <ul className="space-y-1.5">
+              </h3>
+              <div className="mt-4 flex flex-wrap gap-2">
                 {category.techs.map((tech) => (
-                  <li
+                  <span
                     key={tech}
-                    className="text-sm text-gray-600 dark:text-gray-300"
+                    className="inline-flex rounded-md border border-[#d9d9d9]/70 bg-[#f5f7f9] px-2.5 py-1 text-sm font-medium text-[#354A5F] dark:border-[#3c4854] dark:bg-[#252e38] dark:text-[#e7edf3]"
                   >
                     {tech}
-                  </li>
+                  </span>
                 ))}
-              </ul>
+              </div>
             </div>
           ))}
         </div>
@@ -191,10 +194,10 @@ const Services = () => {
 
       {/* CTA Final - Sin fondo especial */}
       <div className="mt-20 pt-12 border-t border-gray-200 dark:border-gray-800 text-center">
-        <h3 className="text-2xl sm:text-3xl font-light text-[#232946] dark:text-[#F5F6F7] mb-3">
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#354A5F] dark:text-[#F5F6F7] mb-3">
           {t("services.cta.title")}
-        </h3>
-        <p className="text-gray-600 dark:text-gray-300 font-light mb-6 max-w-2xl mx-auto">
+        </h2>
+        <p className="text-base leading-7 text-[#6a6d70] dark:text-[#b9c5d1] mb-6 max-w-3xl mx-auto">
           {t("services.cta.description")}
         </p>
         <Formulario />
